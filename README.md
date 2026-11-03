@@ -25,7 +25,7 @@ Mod definitivo de correção de câmera normal no analógico direito do controle
 
 1. [Vídeo Tutorial & Demonstração](#-vídeo-tutorial--demonstração)
 2. [Apresentação e Compatibilidade](#-apresentação-e-compatibilidade)
-3. [Download da Versão 1.0.0](#-download-da-versão-100)
+3. [Download da Versão 1.0](#-download-da-versão-10)
 4. [Arquivos e Estrutura do Pacote](#-arquivos-e-estrutura-do-pacote)
 5. [Instalação Passo a Passo](#-instalação-passo-a-passo)
 6. [Configuração do INI (Sensibilidades)](#-configuração-do-ini-sensibilidades)
@@ -42,7 +42,7 @@ Mod definitivo de correção de câmera normal no analógico direito do controle
 
 ## 🌟 Apresentação e Compatibilidade
 
-**Versão 1.0.0 • Mod by Emerson Teles — EMERSON TELES**.
+**Versão 1.0 • Mod by Emerson Teles — EMERSON TELES**.
 
 Na versão de PC de *Silent Hill: Homecoming*, a câmera no controle sofre de graves problemas nativos: resposta excessivamente lenta no analógico direito, curva de aceleração quadrática vertical desagradável, falta de sincronização entre o giro da câmera e o corpo de Alex Shepherd, e mira (câmera Precision) com sensibilidade travada.
 
@@ -55,9 +55,9 @@ Este mod soluciona todos esses problemas:
 
 ---
 
-## 📥 Download da Versão 1.0.0
+## 📥 Download da Versão 1.0
 
-### [⬇️ Baixar Silent Hill 5 Camera Fix v1.0.0 (ZIP)](https://github.com/Emertels/Silent-Hill-5-Camera-Fix/releases/download/v1.0.0/Silent-Hill-5-Camera-Fix-v1.0.0.zip)
+### [⬇️ Baixar Silent Hill 5 Camera Fix v1.0 (ZIP)](https://github.com/Emertels/Silent-Hill-5-Camera-Fix/releases/download/v1.0/Silent-Hill-5-Camera-Fix-v1.0.zip)
 
 > [!IMPORTANT]
 > O arquivo ZIP de lançamento contém **apenas os arquivos funcionais** necessários para substituição e instalação (`Files/Bin`) e a pasta de segurança com o arquivo original (`Files/_Backup Original`). Manuais e documentações estão disponíveis aqui na página oficial do repositório no GitHub.
@@ -232,7 +232,7 @@ O repositório disponibiliza na pasta [`Source/`](Source/) o código-fonte C/C++
 
 - **Criação, Calibração, Testes e Organização:** **Emerson Teles (EMERSON TELES)**
 - **Desenvolvimento e Verificação Técnica:** Emerson Teles com assistência de Codex
-- **Versão:** 1.0.0
+- **Versão:** 1.0
 - **Licença:** [MIT](LICENSE)
 
 *Silent Hill: Homecoming* e *Unknown Project* são propriedades intelectuais de seus respectivos detentores de direitos autorais. Este é um mod independente sem fins lucrativos desenvolvido pela comunidade.
