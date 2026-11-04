@@ -25,18 +25,17 @@ Mod definitivo de correção de câmera normal no analógico direito do controle
 
 1. [Vídeo Tutorial & Demonstração](#-vídeo-tutorial--demonstração)
 2. [Apresentação e Compatibilidade](#-apresentação-e-compatibilidade)
-3. [Download da Versão 1.0](#-download-da-versão-10)
-4. [Arquivos e Estrutura do Pacote](#-arquivos-e-estrutura-do-pacote)
-5. [Instalação Passo a Passo](#-instalação-passo-a-passo)
-6. [Configuração do INI (Sensibilidades)](#-configuração-do-ini-sensibilidades)
-7. [Valores, Decimais e Escalas Suportadas](#-valores-decimais-e-escalas-suportadas)
-8. [Cálculo da Câmera Normal e Calibração Vertical](#-cálculo-da-câmera-normal-e-calibração-vertical)
-9. [Mira e Acompanhamento do Personagem](#-mira-e-acompanhamento-do-personagem)
-10. [Correção de Memória (Crash Antes do Menu)](#-correção-de-memória-crash-antes-do-menu)
-11. [Backup Original e Restauração](#-backup-original-e-restauração)
-12. [Código-Fonte e Build](#-código-fonte-e-build)
-13. [Créditos e Autoria](#-créditos-e-autoria)
-14. [Sobre o Autor & Redes Oficiais](#-sobre-o-autor--redes-oficiais)
+3. [Arquivos e Estrutura do Pacote](#-arquivos-e-estrutura-do-pacote)
+4. [Instalação Passo a Passo](#-instalação-passo-a-passo)
+5. [Configuração do INI (Sensibilidades)](#-configuração-do-ini-sensibilidades)
+6. [Valores, Decimais e Escalas Suportadas](#-valores-decimais-e-escalas-suportadas)
+7. [Cálculo da Câmera Normal e Calibração Vertical](#-cálculo-da-câmera-normal-e-calibração-vertical)
+8. [Mira e Acompanhamento do Personagem](#-mira-e-acompanhamento-do-personagem)
+9. [Correção de Memória (Crash Antes do Menu)](#-correção-de-memória-crash-antes-do-menu)
+10. [Backup Original e Restauração](#-backup-original-e-restauração)
+11. [Código-Fonte e Build](#-código-fonte-e-build)
+12. [Créditos e Autoria](#-créditos-e-autoria)
+13. [Sobre o Autor & Redes Oficiais](#-sobre-o-autor--redes-oficiais)
 
 ---
 
@@ -53,14 +52,6 @@ Este mod soluciona todos esses problemas:
 - **Configuração simples em INI:** Ajuste em tempo real através do arquivo `camera_axis_fix.ini`.
 - **Compatibilidade:** Desenvolvido e validado na instalação **Unknown Project 3.20** de *Silent Hill: Homecoming*.
 
----
-
-## 📥 Download da Versão 1.0
-
-### [⬇️ Baixar Silent Hill 5 Camera Fix v1.0 (ZIP)](https://github.com/Emertels/Silent-Hill-5-Camera-Fix/releases/download/v1.0/Silent-Hill-5-Camera-Fix-v1.0.zip)
-
-> [!IMPORTANT]
-> O arquivo ZIP de lançamento contém **apenas os arquivos funcionais** necessários para substituição e instalação (`Files/Bin`) e a pasta de segurança com o arquivo original (`Files/_Backup Original`). Manuais e documentações estão disponíveis aqui na página oficial do repositório no GitHub.
 
 ---
 
@@ -87,8 +78,8 @@ Files/
 
 ## 🛠️ Instalação Passo a Passo
 
-### Passo 1: Backup Preventivo
-Feche o jogo. Caso deseje, faça backup da sua pasta `Bin` e dos arquivos de configuração `Engine/binds_pc_mjs.cfg` e `Engine/bindcfgs_pc.cfg`.
+### Passo 1: Obter o Pacote e Backup Preventivo
+Baixe o pacote oficial na seção de [Releases](https://github.com/Emertels/Silent-Hill-5-Camera-Fix/releases) deste repositório e feche o jogo. Caso deseje, faça backup da sua pasta `Bin` e dos arquivos de configuração `Engine/binds_pc_mjs.cfg` e `Engine/bindcfgs_pc.cfg`.
 
 ### Passo 2: Copiar os Arquivos
 Copie todo o conteúdo de `Files/Bin` para a pasta `Bin` da instalação do seu jogo, substituindo o arquivo `g_SilentHill.sgl` quando solicitado.

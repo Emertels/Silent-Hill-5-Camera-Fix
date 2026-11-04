@@ -25,24 +25,23 @@ Definitive camera fix mod for the controller (gamepad) right stick, smart charac
 
 1. [Video Tutorial & Demonstration](#-video-tutorial--demonstration)
 2. [Overview & Compatibility](#-overview--compatibility)
-3. [Download Version 1.0.0](#-download-version-100)
-4. [Files & Package Structure](#-files--package-structure)
-5. [Step-by-Step Installation](#-step-by-step-installation)
-6. [INI Configuration (Sensitivities)](#-ini-configuration-sensitivities)
-7. [Supported Values, Decimals & Scaling](#-supported-values-decimals--scaling)
-8. [Normal Camera Calculation & Vertical Calibration](#-normal-camera-calculation--vertical-calibration)
-9. [Aiming & Character Following](#-aiming--character-following)
-10. [Memory Protection Fix (Pre-Menu Crash)](#-memory-protection-fix-pre-menu-crash)
-11. [Original Backup & Restoration](#-original-backup--restoration)
-12. [Source Code & Build](#-source-code--build)
-13. [Credits & Authorship](#-credits--authorship)
-14. [About the Author & Official Links](#-about-the-author--official-links)
+3. [Files & Package Structure](#-files--package-structure)
+4. [Step-by-Step Installation](#-step-by-step-installation)
+5. [INI Configuration (Sensitivities)](#-ini-configuration-sensitivities)
+6. [Supported Values, Decimals & Scaling](#-supported-values-decimals--scaling)
+7. [Normal Camera Calculation & Vertical Calibration](#-normal-camera-calculation--vertical-calibration)
+8. [Aiming & Character Following](#-aiming--character-following)
+9. [Memory Protection Fix (Pre-Menu Crash)](#-memory-protection-fix-pre-menu-crash)
+10. [Original Backup & Restoration](#-original-backup--restoration)
+11. [Source Code & Build](#-source-code--build)
+12. [Credits & Authorship](#-credits--authorship)
+13. [About the Author & Official Links](#-about-the-author--official-links)
 
 ---
 
 ## 🌟 Overview & Compatibility
 
-**Version 1.0.0 • Mod by Emerson Teles — EMERSON TELES**.
+**Version 1.0 • Mod by Emerson Teles — EMERSON TELES**.
 
 On the PC release of *Silent Hill: Homecoming*, gamepad camera controls suffer from severe native issues: sluggish right-stick responsiveness, an unpleasant quadratic vertical acceleration curve, desynchronization between camera turning and Alex Shepherd's character body, and locked aiming sensitivity (*Precision* camera).
 
@@ -53,14 +52,6 @@ This mod completely resolves these shortcomings:
 - **Simple INI Configuration:** Customize speeds with ease via `camera_axis_fix.ini`.
 - **Compatibility:** Developed and verified on the **Unknown Project 3.20** installation of *Silent Hill: Homecoming*.
 
----
-
-## 📥 Download Version 1.0.0
-
-### [⬇️ Download Silent Hill 5 Camera Fix v1.0.0 (ZIP)](https://github.com/Emertels/Silent-Hill-5-Camera-Fix/releases/download/v1.0.0/Silent-Hill-5-Camera-Fix-v1.0.0.zip)
-
-> [!IMPORTANT]
-> The release ZIP package contains **only the functional game files** required for installation (`Files/Bin`) and the original backup folder (`Files/_Backup Original`). All documentation and manuals are maintained here on the official GitHub repository page.
 
 ---
 
@@ -87,8 +78,8 @@ Files/
 
 ## 🛠️ Step-by-Step Installation
 
-### Step 1: Preventive Backup
-Close the game. Optionally back up your game's `Bin` directory and the configuration files `Engine/binds_pc_mjs.cfg` and `Engine/bindcfgs_pc.cfg`.
+### Step 1: Download Release Package & Preventive Backup
+Download the official package from the [Releases](https://github.com/Emertels/Silent-Hill-5-Camera-Fix/releases) section of this repository and close the game. Optionally back up your game's `Bin` directory and the configuration files `Engine/binds_pc_mjs.cfg` and `Engine/bindcfgs_pc.cfg`.
 
 ### Step 2: Copy Package Files
 Copy all files from `Files/Bin` into your game installation's `Bin` folder, overwriting `g_SilentHill.sgl` when prompted.
@@ -232,7 +223,7 @@ The [`Source/`](Source/) directory contains full C/C++ proxy source code and too
 
 - **Creation, Calibration, In-Game Testing & Organization:** **Emerson Teles (EMERSON TELES)**
 - **Technical Implementation & Verification:** Emerson Teles with assistance from Codex
-- **Version:** 1.0.0
+- **Version:** 1.0
 - **License:** [MIT](LICENSE)
 
 *Silent Hill: Homecoming* and *Unknown Project* are intellectual properties of their respective copyright holders. This is a non-profit, independent fan-made mod.
