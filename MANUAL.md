@@ -15,17 +15,18 @@ Isso é uma calibração **empírica escolhida pelo usuário**, com equivalênci
 
 Na nova escala vertical: 1.0=antigo2.0; 1.5=antigo3.0; 2.0 solicita equivalente ao antigo4.0 e 3.0 ao antigo6.0. Os antigos4/6 não eram aceitos no INI anterior; aqui são equivalências de ganho interno, não valores liberados. O INI continua aceitando **0.25..3.0**. 2.0 e3.0 ficam mais rápidos que antes no vertical, então comece pelo novo1.0 e confira antes de aumentar.
 
-Vertical instalado foi deixado em1.0 para testar a referência escolhida. Outros valores pessoais do INI foram preservados. O pacote continua com quatro padrões1.0. A abertura e o gameplay da versão anterior já foram aprovados; a leitura desta nova referência ainda precisa ser conferida pelo usuário. Não há mudança da escala da mira nesta atualização.
+Vertical instalado foi deixado em1.0 para testar a referência escolhida. Outros valores pessoais do INI foram preservados. O pacote continua com quatro padrões1.0. A abertura e o gameplay da versão anterior já foram aprovados; Emerson confirmou no jogo que horizontal e vertical em 1.0 ficaram excelentes e bem pareados. A mira em 1.0 ficou um pouco mais lenta, o que ele considera adequado para mirar com precisão; 1.5–2.0 são sugestões para quem prefere maior velocidade.
 
-Backup anterior: `C:\Projetos\SilentHill5-CameraFix\_backup\antes_normalizar_vertical_v1_20261012_125613`. Compilação x86, teste de fatores/normalização e regressão nativa com código READ/EXECUTE passaram. A flag continua em dados graváveis da DLL. Versão pública mantida em1.0.
+A compilação x86, a verificação dos fatores e os testes de regressão nativos com código READ/EXECUTE passaram. A flag Precision permanece em dados graváveis da DLL. A cópia consolidada mantém apenas o backup original incluído no pacote. Versão pública mantida em 1.0.
 
-**Atualizado em 12/10/2026 • Emerson Teles — EMERSON TELES**
+
+**Atualizado em 12/12/2026 • Emerson Teles — EMERSON TELES**
 
 Este manual explica instalação, quatro ajustes, faixa aceita, percentuais, calibração, campos antigos e restauração. O mod foi desenvolvido para esta instalação Unknown Project 3.20. Outros binários e o jogo sem esse projeto não tiveram compatibilidade comprovada.
 
 ## 1. Situação atual
 
-O jogo voltou a abrir após a correção da flag de mira. Emerson aprovou o acompanhamento atrás do personagem, a horizontal em 1.0/2.0, a mira em 1.0/2.0 e o teste com todos em 2.0. No retorno posterior, escolheu o antigovertical2.0 como novo padrão1.0. A DLL foi normalizada para essa equivalência; o novo padrão precisa ser conferido no jogo.
+O jogo voltou a abrir após a correção da flag de mira. Emerson aprovou o acompanhamento atrás do personagem, a horizontal em 1.0/2.0, a mira em 1.0/2.0 e o teste com todos em 2.0. No retorno posterior, escolheu o antigovertical2.0 como novo padrão1.0. A DLL foi normalizada para essa equivalência e Emerson confirmou em gameplay que o novo padrão 1.0 deixou a vertical bem mais pareada à horizontal.
 
 O pacote usa os quatro padrões 1.0. Seu INI instalado pode ter valores pessoais diferentes. Durante esta atualização de documentos, nenhum INI, binário ou bind foi modificado.
 
@@ -116,7 +117,7 @@ ganho vertical = 1.5 / (60 × 0.01745329238474369)
 
 O caminho vertical deixou de elevar a entrada ao quadrado e usa seu módulo. A normalização atual acrescenta fator2 escolhido pelo usuário: ganho efetivoY=2.864788997846 × opção. Y1.0 corresponde ao antigoY2.0. Não há agora igualdade matemática entre as taxas solicitadas X/Y; a referência foi calibrada pela sensação no jogo.
 
-Ainda assim, o eixo vertical tem curso limitado, enquadramento e zona morta próprios; a horizontal também depende da rotação efetiva do personagem. **Não trate essa conta como prova de sensação perfeitamente igual em todo o movimento**, nem como certificação de velocidade idêntica ao jogo sem mod. O 1.0 é o padrão calibrado do mod. Emerson preferiu a sensação do antigoY2.0, que foi normalizada como novoY1.0. A aplicação dessa nova base ainda precisa ser conferida no jogo.
+Ainda assim, o eixo vertical tem curso limitado, enquadramento e zona morta próprios; a horizontal também depende da rotação efetiva do personagem. **Não trate essa conta como prova de sensação perfeitamente igual em todo o movimento**, nem como certificação de velocidade idêntica ao jogo sem mod. O 1.0 é o padrão calibrado do mod. Emerson preferiu a sensação do antigoY2.0, que foi normalizada como novoY1.0. Emerson testou essa nova base em gameplay e aprovou o equilíbrio entre os eixos em 1.0.
 
 ## 7. Referência da mira
 
@@ -224,7 +225,7 @@ Não publique saves, logs pessoais, dumps ou o jogo completo junto com o mod. O 
 
 ## Idiomas, créditos e opções do INI — 12/10/2026
 
-Versão pública **1.0**. Créditos: **Mod by Emerson Teles — EMERSON TELES**. O INI instalado e o do pacote têm comentários em inglês; as chaves e os valores pessoais foram preservados. README-PT-BR.md e AGENTS.PT-BR.md estão em português; README-EN.md e AGENTS-EN.md estão em inglês.
+Versão pública **1.0**. Créditos: **Mod by Emerson Teles — EMERSON TELES**. O INI instalado e o do pacote têm comentários em inglês; as chaves e os valores pessoais foram preservados. README.md e AGENTS.md estão em português; README-EN.md e AGENTS-EN.md estão em inglês.
 
 - `HorizontalCameraSpeed`: câmera normal horizontal e giro do personagem; referência de 1.5 rad/s em 1.0.
 - `VerticalCameraSpeed`: câmera normal vertical; novo 1.0 equivale ao antigo 2.0, conforme teste e escolha do usuário. Ganho efetivo 2.864788997846 vezes a opção. Não representa igualdade física comprovada entre X e Y.

@@ -4,7 +4,7 @@
 
 Preserve a versão pública 1.0, os créditos EMERSON TELES e os nomes escolhidos pelo usuário. Faça backup antes de mudanças; preserve valores pessoais do INI. Não recalibre a horizontal, a mira ou o acompanhamento aprovados sem evidência. Distinga fórmulas, testes simulados e validação do usuário. Não prometa paridade física ou compatibilidade com binários não testados. Não publique automaticamente no GitHub.
 
-O estado atual usa calibração vertical 2; descrições anteriores de igualdade angular X/Y referem-se à base anterior e não ao padrão atual. O gameplay aprovado após a correção do fechamento não prova a comparação visual da normalização vertical mais recente.
+O estado atual usa calibração vertical 2; descrições anteriores de igualdade angular X/Y referem-se à base anterior e não ao padrão atual. Emerson testou a normalização vertical no jogo e aprovou horizontal e vertical em 1.0 como equilibrados.
 
 ## Hooks de giro e vertical
 
@@ -32,7 +32,7 @@ Evidência da falha: `work/menu_crash_dump_report.json`, dump `SilentHill.exe.20
 
 Correção da câmera normal com controle, acompanhamento do personagem e sensibilidade independente da mira. Desenvolvida e testada nesta instalação **Unknown Project 3.20** de Silent Hill: Homecoming. Outras versões e o jogo sem o mod não foram validados.
 
-Emerson aprovou o giro horizontal e o acompanhamento atrás do personagem em 1.0 e 2.0. Após a correção do fechamento antes do menu, também aprovou a mira em 1.0 e 2.0 e a resposta geral em 2.0. A normalização vertical mais recente ainda precisa de comparação no jogo: novo vertical 1.0 corresponde ao ganho do antigo vertical 2.0. Esse é o padrão calibrado do mod; não é uma certificação de equivalência exata ao jogo original.
+Emerson aprovou o giro horizontal e o acompanhamento atrás do personagem em 1.0 e 2.0. Após a correção do fechamento antes do menu, também aprovou a mira em 1.0 e 2.0 e a resposta geral em 2.0. Emerson testou a normalização vertical no jogo e aprovou horizontal e vertical em 1.0 como equilibrados. Considera a mira em 1.0 ligeiramente mais lenta de propósito e recomenda 1.5–2.0 para quem prefere mirar mais rápido. A calibração continua empírica e não certifica taxas angulares físicas idênticas ao jogo original.
 
 ## Arquivos e escopo
 
@@ -118,7 +118,7 @@ O dump `SilentHill.exe.20612.dmp` identificou a exceção original `0xC0000005`:
 
 A flag agora fica em dados graváveis da DLL. O SGL contém um ponteiro configurado pelo wrapper; os hooks verificam ponteiro nulo. Após aplicar constantes e ponteiro, as páginas retornam à proteção original. O SGL de disco não é regravado pela DLL.
 
-Passaram compilação x86, teste nativo de assinatura/valores/encaminhamento e teste do detour real com `PAGE_EXECUTE_READ`, incluindo mundo nulo, Precision, Navigation e ponteiro ainda não configurado. Foram registrados 255 casos de curva/escala e 10.800 quadros de alinhamento em emulação. As rotinas internas simuladas não certificam todos os estados do jogo. Emerson confirmou abertura e bom gameplay após a correção; a normalização vertical mais recente continua aguardando comparação visual.
+Passaram compilação x86, teste nativo de assinatura/valores/encaminhamento e teste do detour real com `PAGE_EXECUTE_READ`, incluindo mundo nulo, Precision, Navigation e ponteiro ainda não configurado. Foram registrados 255 casos de curva/escala e 10.800 quadros de alinhamento em emulação. As rotinas internas simuladas não certificam todos os estados do jogo. Emerson confirmou em gameplay que a normalização vertical 1.0 ficou bem mais pareada à horizontal. A mira 1.0 ficou um pouco mais lenta, escolha que ele considera adequada; 1.5–2.0 são opções para quem prefere maior velocidade.
 
 O log `Bin/camera_axis_fix.log` registra aplicação ou rejeição de assinaturas e `post-curve scale=value/3` da mira.
 
@@ -128,7 +128,7 @@ O log `Bin/camera_axis_fix.log` registra aplicação ou rejeição de assinatura
 
 Feche o jogo, restaure o SGL apropriado e seus CFGs/auxiliares anteriores. Remova as duas DLLs e o INI do mod apenas se não existiam antes; arquivos próprios devem ser restaurados pelo backup pessoal.
 
-Registro local: backup anterior à normalização em `C:/Projetos/SilentHill5-CameraFix/_backup/antes_normalizar_vertical_v1_20261012_125613`; backup anterior à correção do fechamento em `_backup/antes_correcao_fechamento_v1_20261012_012327`; build defeituosa arquivada em `_backup/falha_menu_v1_20261012`. Esses registros locais não acompanham necessariamente o pacote público.
+Os arquivos de backup de desenvolvimento e builds intermediárias foram removidos da pasta de trabalho consolidada. O pacote mantém apenas o backup original documentado em `Files/_Backup Original/Bin/g_SilentHill.sgl`.
 
 ## Fontes e documentos
 
@@ -136,7 +136,7 @@ Registro local: backup anterior à normalização em `C:/Projetos/SilentHill5-Ca
 
 Os geradores históricos ainda dependem de caminhos e backups/intermediários compatíveis. Não são um gerador portátil em um clique. Não execute instaladores históricos às cegas: eles podem instalar versões obsoletas ou defeituosas. Não publique backups ou binários originais como código-fonte. A versão pública permanece 1.0; repositório oficial no GitHub: https://github.com/Emertels/Silent-Hill-5-Camera-Fix.
 
-Documentos pareados: [README-EN.md](README-EN.md), [AGENTS.PT-BR.md](AGENTS.PT-BR.md) e [AGENTS-EN.md](AGENTS-EN.md). [MANUAL.md](MANUAL.md) detalha opções e testes em português; [CHANGELOG.md](CHANGELOG.md) registra mudanças; `SHA256.json` identifica os arquivos.
+Documentos pareados: [README-EN.md](README-EN.md), [AGENTS.md](AGENTS.md) e [AGENTS-EN.md](AGENTS-EN.md). [MANUAL.md](MANUAL.md) detalha opções e testes em português; [CHANGELOG.md](CHANGELOG.md) registra mudanças; `SHA256.json` identifica os arquivos.
 
 ## Créditos
 

@@ -32,7 +32,7 @@ Failure evidence: `work/menu_crash_dump_report.json`, dump `SilentHill.exe.20612
 
 Controller fix for the normal camera, character following and independent aiming sensitivity. Developed and tested with this **Unknown Project 3.20** installation of Silent Hill: Homecoming. Other versions and the game without the mod have not been validated.
 
-Emerson approved horizontal turning and following behind the character at 1.0 and 2.0. After the pre-menu crash was fixed, he also approved aiming at 1.0 and 2.0 and the overall response at 2.0. The latest vertical normalization still needs an in-game comparison: new vertical 1.0 matches the gain of previous vertical 2.0. This is the mod's calibrated default, not certification of exact equivalence to the original game.
+Emerson approved horizontal turning and following behind the character at 1.0 and 2.0. After the pre-menu crash was fixed, he also approved aiming at 1.0 and 2.0 and the overall response at 2.0. Emerson tested the normalized vertical response in-game and approved horizontal and vertical at 1.0 as balanced. He prefers aiming at 1.0 slightly slower and suggests 1.5–2.0 for players who want faster aiming. This remains an empirical calibration, not certification of physically identical angular rates to the original game.
 
 ## Files and scope
 
@@ -118,7 +118,7 @@ The `SilentHill.exe.20612.dmp` dump identified the original `0xC0000005` excepti
 
 The flag now resides in writable DLL data. The SGL contains a pointer configured by the wrapper; hooks check for a null pointer. After constants and the pointer are applied, pages return to their original protection. The DLL does not rewrite the SGL on disk.
 
-The x86 build, native signature/value/forwarding test and real-detour test using `PAGE_EXECUTE_READ` passed, covering a null world, Precision, Navigation and an unconfigured pointer. Recorded emulation checks covered 255 curve/scale cases and 10,800 alignment frames. Simulated internals do not certify every game state. Emerson confirmed startup and good gameplay after the fix; the latest vertical normalization still awaits a visual comparison.
+The x86 build, native signature/value/forwarding test and real-detour test using `PAGE_EXECUTE_READ` passed, covering a null world, Precision, Navigation and an unconfigured pointer. Recorded emulation checks covered 255 curve/scale cases and 10,800 alignment frames. Simulated internals do not certify every game state. Emerson confirmed in gameplay that normalized vertical 1.0 feels much closer to horizontal. Aiming at 1.0 is slightly slower, which he considers suitable; 1.5–2.0 are options for players who prefer faster aiming.
 
 The `Bin/camera_axis_fix.log` log records signature application or rejection and aiming `post-curve scale=value/3`.
 
@@ -128,7 +128,8 @@ The `Bin/camera_axis_fix.log` log records signature application or rejection and
 
 Close the game and restore the appropriate SGL and previous CFGs/auxiliary files. Remove the mod's two DLLs and INI only if they did not previously exist; personal files must be restored from personal backups.
 
-Local record: pre-normalization backup at `C:/Projetos/SilentHill5-CameraFix/_backup/antes_normalizar_vertical_v1_20261012_125613`; pre-crash-fix backup at `_backup/antes_correcao_fechamento_v1_20261012_012327`; failed build archived at `_backup/falha_menu_v1_20261012`. These local records are not necessarily included in the public package.
+
+Development backups and intermediate builds were removed from the consolidated working folder. The package retains only the documented original backup at `Files/_Backup Original/Bin/g_SilentHill.sgl`.
 
 ## Sources and documentation
 
@@ -136,7 +137,7 @@ Local record: pre-normalization backup at `C:/Projetos/SilentHill5-CameraFix/_ba
 
 Historical generators still depend on compatible paths and backup/intermediate images. They are not a portable one-click generator. Do not blindly execute historical installers: they can install obsolete or failed versions. Do not publish backups or original binaries as source code. Public version remains 1.0; official GitHub repository: https://github.com/Emertels/Silent-Hill-5-Camera-Fix.
 
-Paired documents: [README-PT-BR.md](README-PT-BR.md), [AGENTS.PT-BR.md](AGENTS.PT-BR.md) and [AGENTS-EN.md](AGENTS-EN.md). [MANUAL.md](MANUAL.md) details options and tests in Portuguese; [CHANGELOG.md](CHANGELOG.md) records changes; `SHA256.json` identifies files.
+Paired documents: [README.md](README.md), [AGENTS.md](AGENTS.md) and [AGENTS-EN.md](AGENTS-EN.md). [MANUAL.md](MANUAL.md) details options and tests in Portuguese; [CHANGELOG.md](CHANGELOG.md) records changes; `SHA256.json` identifies files.
 
 ## Credits
 

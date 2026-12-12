@@ -33,3 +33,16 @@ Compilação e testes locais passaram. A resposta vertical e a escala de mira de
 - Preservados cálculo horizontal, mira, acompanhamento, SGL e binds. Apenas DLL de configuração, referência Y do INI e documentação atualizados.
 - Faixa continua0.25..3.0; Y2.0/Y3.0 agora solicitam mais velocidade que antes. Testar primeiroY1.0.
 - Mantida versão pública1.0. Backup e testes de normalização/proteção registrados.
+
+### Validação final de sensibilidade — 13/10/2026
+
+- Usuário confirmou que câmera normal horizontal e vertical em 1.0 ficaram excelentes e equilibradas após a normalização vertical (novo 1.0 equivale ao antigo 2.0).
+- Mira em 1.0 permanece deliberadamente um pouco mais lenta para facilitar a precisão; 1.5–2.0 são opções para quem preferir mirar mais rápido.
+- Versão pública mantida em 1.0.
+
+## Documentação sincronizada — 12/12/2026
+
+- Revisados os manuais PT-BR e inglês para registrar a confirmação em gameplay da calibração vertical 1.0 e remover referências a backups locais que não acompanham o pacote.
+- Consolidada a documentação de agentes em AGENTS.md e AGENTS-EN.md; removido o README em português duplicado e o log de diagnóstico local.
+- Atualizado SHA256.json para corresponder aos arquivos publicados no repositório.
+- Mantida a versão pública 1.0 e os créditos de Emerson Teles.

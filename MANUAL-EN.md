@@ -17,9 +17,10 @@ On the new vertical scale: 1.0 = previous 2.0; 1.5 = previous 3.0; 2.0 requests 
 
 Default vertical is set to 1.0 to test the chosen reference. Personal INI values are preserved. The public package includes four 1.0 defaults. Game launch and stability were validated; in-game perception of this normalized baseline was approved. Aiming scaling remains identical.
 
-Previous backup: `C:\Projetos\SilentHill5-CameraFix\_backup\antes_normalizar_vertical_v1_20261012_125613`. The x86 build, factor/normalization verification, and native regression tests using `PAGE_EXECUTE_READ` passed. The Precision state flag resides in writable DLL memory. Public release remains 1.0.
+The x86 build, factor verification, and native regression tests using `PAGE_EXECUTE_READ` passed. The Precision state flag resides in writable DLL memory. The consolidated copy retains only the original backup included in the package. Public release remains 1.0.
 
-**Updated on October 12, 2026 • Emerson Teles — EMERSON TELES**
+
+**Updated on December 12, 2026 • Emerson Teles — EMERSON TELES**
 
 This manual covers installation, four sensitivity adjustments, accepted ranges, percentages, calibration, legacy options, and restoration. Developed and tested on the Unknown Project 3.20 installation. Other builds or unmodded installations have not been validated.
 
@@ -27,7 +28,7 @@ This manual covers installation, four sensitivity adjustments, accepted ranges, 
 
 ## 1. Current Status
 
-The game launches stably following the Precision flag memory relocation. Emerson validated character-following camera, horizontal turning at 1.0/2.0, aiming at 1.0/2.0, and testing with all settings at 2.0. Subsequent feedback selected previous vertical 2.0 as the new baseline 1.0. The DLL was normalized to this equivalence.
+The game launches stably following the Precision flag memory relocation. Emerson validated character-following camera, horizontal turning at 1.0/2.0, aiming at 1.0/2.0, and testing with all settings at 2.0. Subsequent feedback selected previous vertical 2.0 as the new baseline 1.0. The DLL was normalized to this equivalence, and Emerson confirmed in gameplay that vertical 1.0 now feels much closer to horizontal 1.0.
 
 The package ships with four 1.0 defaults. Your installed INI may contain personalized values. During this documentation update, no binaries, bindings, or calculations were altered.
 

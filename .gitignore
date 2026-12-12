@@ -11,3 +11,10 @@
 **/__pycache__/
 **/pydeps/
 *.pyc
+
+# Local source build and diagnostic output
+Source/build_test/*.log
+Source/build_test/*.exe
+Source/build_test/*.dll
+Source/build_test/*.a
+Source/build_test/*.o
