@@ -26,16 +26,16 @@ Mod definitivo de correção de câmera normal no analógico direito do controle
 1. [Vídeo Tutorial & Demonstração](#-vídeo-tutorial--demonstração)
 2. [Apresentação e Compatibilidade](#-apresentação-e-compatibilidade)
 3. [Arquivos e Estrutura do Pacote](#-arquivos-e-estrutura-do-pacote)
-4. [Instalação Passo a Passo](#-instalação-passo-a-passo)
-5. [Configuração do INI (Sensibilidades)](#-configuração-do-ini-sensibilidades)
+4. [Instalação Passo a Passo](#%EF%B8%8F-instalação-passo-a-passo)
+5. [Configuração do INI (Sensibilidades)](#%EF%B8%8F-configuração-do-ini-sensibilidades)
 6. [Valores, Decimais e Escalas Suportadas](#-valores-decimais-e-escalas-suportadas)
 7. [Cálculo da Câmera Normal e Calibração Vertical](#-cálculo-da-câmera-normal-e-calibração-vertical)
 8. [Mira e Acompanhamento do Personagem](#-mira-e-acompanhamento-do-personagem)
-9. [Correção de Memória (Crash Antes do Menu)](#-correção-de-memória-crash-antes-do-menu)
+9. [Correção de Memória (Crash Antes do Menu)](#%EF%B8%8F-correção-de-memória-crash-antes-do-menu)
 10. [Backup Original e Restauração](#-backup-original-e-restauração)
 11. [Código-Fonte e Build](#-código-fonte-e-build)
-12. [Créditos e Autoria](#-créditos-e-autoria)
-13. [Sobre o Autor & Redes Oficiais](#-sobre-o-autor--redes-oficiais)
+12. [Créditos e Autoria](#%EF%B8%8F-créditos-e-autoria)
+13. [Sobre o Autor & Redes Oficiais](#%E2%80%8D-sobre-o-autor--redes-oficiais)
 
 ---
 
