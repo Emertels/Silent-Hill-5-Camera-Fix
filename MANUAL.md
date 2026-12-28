@@ -182,24 +182,42 @@ Os números de faixa explicados neste manual (0.25..3.0) referem-se às **quatro
 
 ## 11. Relação com os CFGs e instalação
 
-Os arquivos `Engine/binds_pc_mjs.cfg` e `Engine/bindcfgs_pc.cfg` continuam necessários para mapear os comandos. O mod não substitui o mapeamento de controle. Nesta instalação, os dois foram ajustados para estas linhas:
+Os arquivos `Engine/binds_pc_mjs.cfg` e `Engine/bindcfgs_pc.cfg` continuam necessários para mapear os comandos. O mod não substitui o mapeamento de controle, portanto ambos precisam ser editados manualmente (ou por script).
 
+**Câmera do controle (normalmente linhas `184–185` — manter multiplicador final `1.0`):**
 ```text
-setbind 1 COMMAND_CAMERA_X CONTROLLER 0 AXIS_RX -1.0 1.0 1.0
-setbind 1 COMMAND_CAMERA_Y CONTROLLER 0 AXIS_RY -1.0 1.0 1.0
-setbind 1 COMMAND_TURNLEFT DEVICE_INVALID 0 0
-setbind 1 COMMAND_TURNRIGHT DEVICE_INVALID 0 0
+setbind 1 COMMAND_CAMERA_X       CONTROLLER 0 AXIS_RX         -1.0 1.0 1.0
+setbind 1 COMMAND_CAMERA_Y       CONTROLLER 0 AXIS_RY         -1.0 1.0 1.0
 ```
 
-Preserve os addbind de teclado e os demais comandos. O giro do corpo está coordenado com a câmera pelo mod; TURNLEFT/TURNRIGHT do analógico não devem somar outra rotação. Localize pelos nomes: linhas 184/185 podem variar. Não foi determinado qual CFG é usado em todas as opções do Unknown Project, por isso ambos foram mantidos consistentes.
+**Giro do controle (normalmente linhas `223–226` — única diferença entre original e modificado):**
+
+*Antes (original):*
+```text
+setbind 1 COMMAND_TURNLEFT       CONTROLLER 0 AXIS_RX         -1.0 0.0 1.0
+addbind 1 COMMAND_TURNLEFT       KEYBOARD   0 KEY_LEFT        -1.0 1.0 1.0
+setbind 1 COMMAND_TURNRIGHT      CONTROLLER 0 AXIS_RX          0.0 1.0 1.0
+addbind 1 COMMAND_TURNRIGHT      KEYBOARD   0 KEY_RIGHT       -1.0 1.0 1.0
+```
+
+*Depois (com o mod):*
+```text
+setbind 1 COMMAND_TURNLEFT       DEVICE_INVALID 0 0
+addbind 1 COMMAND_TURNLEFT       KEYBOARD   0 KEY_LEFT        -1.0 1.0 1.0
+setbind 1 COMMAND_TURNRIGHT      DEVICE_INVALID 0 0
+addbind 1 COMMAND_TURNRIGHT      KEYBOARD   0 KEY_RIGHT       -1.0 1.0 1.0
+```
+
+**Importante:** localize sempre pelo **nome do comando** começando com `setbind 1` (os números de linha podem variar entre builds). **Não** altere linhas `setbind 0` (mouse/teclado nas linhas `51–52` e `#setbind 0` nas linhas `116–117`) e **preserve** os `addbind 1` do teclado (`KEY_LEFT` e `KEY_RIGHT`). O giro do corpo está coordenado com a câmera pelo mod; `TURNLEFT`/`TURNRIGHT` do analógico não devem somar outra rotação. Não foi determinado qual CFG é usado em todas as opções do Unknown Project, por isso ambos devem ser mantidos consistentes.
 
 Para instalar em uma cópia compatível:
 
-1. Feche o jogo e guarde seus arquivos do Bin e ambos os CFGs.
-2. Copie os **quatro arquivos** de `Files/Bin` para o Bin do jogo e confira as linhas acima nos CFGs.
-3. Abra e teste. Personalize o INI instalado e reabra após cada alteração.
+1. Feche o jogo e guarde backup do `Bin` e de ambos os CFGs.
+2. Valide o SHA-256 de `Bin/g_SilentHill.sgl` — deve ser o original do *Unknown Project 3.20* (`2A7C30031A3146036115292EED7D6022C603470C257A5659BED8D4423F2DFD61`) ou já modificado (`A7D2824180435C75EC37041AB7B893E57A2C3942E461C72081A05F7EFF2036CA`). Não instale em builds incompatíveis (como *Update 2.50*).
+3. Copie os **quatro arquivos** de `Files/Bin` para o `Bin` do jogo e aplique as linhas acima nos dois CFGs.
+4. Abra e teste (confira `Bin/camera_axis_fix.log`). Personalize o INI instalado e reabra após cada alteração.
 
-Os quatro arquivos são g_SilentHill.sgl, xinput1_3.dll, camera_input_base.dll e camera_axis_fix.ini. O SGL é o único binário existente do jogo modificado. A wrapper xinput1_3.dll e o INI foram criados; camera_input_base.dll encaminha a entrada XInput nativa e aplica os ajustes opcionais do analógico. Os CFGs são alterações de configuração separadas e não são arquivos de instalação do pacote.
+Os quatro arquivos são `g_SilentHill.sgl`, `xinput1_3.dll`, `camera_input_base.dll` e `camera_axis_fix.ini`. O SGL é o único binário existente do jogo modificado. A wrapper `xinput1_3.dll` e o INI foram criados; `camera_input_base.dll` encaminha a entrada XInput nativa e aplica os ajustes opcionais do analógico. Os CFGs são alterações de configuração separadas e não estão incluídos em `Files/Bin`.
 
 ## 12. Logs e problemas comuns
 
@@ -213,9 +231,18 @@ O fechamento antes do menu da tentativa anterior foi confirmado no dump como esc
 
 ## 13. Restaurar e preservar seus arquivos
 
-Para retornar ao estado anterior, feche o jogo e use seu backup completo do SGL, CFGs e auxiliares próprios. O README informa os caminhos de backup desta instalação.
+Para retornar manualmente ao estado original:
 
-`Files/_Backup Original/Bin/g_SilentHill.sgl` é a cópia preexistente mais antiga desta instalação Unknown Project 3.20; não é certificação de SGL vanilla. Ele não restaura sozinho seus CFGs. Retire as DLLs/INI do mod somente se esses nomes não existiam antes; se já existiam, restaure seus arquivos próprios.
+1. Feche o jogo completamente.
+2. Restaure `Files/_Backup Original/Bin/g_SilentHill.sgl` para `Bin/` (SHA-256 original: `2A7C30031A3146036115292EED7D6022C603470C257A5659BED8D4423F2DFD61`).
+3. Remova de `Bin/` apenas os arquivos adicionados pelo mod: `camera_axis_fix.ini`, `camera_input_base.dll`, `xinput1_3.dll` e, opcionalmente, `camera_axis_fix.log`.
+4. Nos dois CFGs (`Engine/binds_pc_mjs.cfg` e `Engine/bindcfgs_pc.cfg`), restaure seu backup ou reverta **somente** as duas linhas `setbind 1` de giro do controle (normalmente linhas `223` e `225`), preservando os `addbind 1` do teclado:
+   ```text
+   setbind 1 COMMAND_TURNLEFT       CONTROLLER 0 AXIS_RX         -1.0 0.0 1.0
+   setbind 1 COMMAND_TURNRIGHT      CONTROLLER 0 AXIS_RX          0.0 1.0 1.0
+   ```
+
+`Files/_Backup Original/Bin/g_SilentHill.sgl` é a cópia preexistente mais antiga desta instalação Unknown Project 3.20; não é certificação de SGL vanilla. Ele **não** restaura sozinho seus CFGs. Retire as DLLs/INI do mod somente se esses nomes não existiam antes; se já existiam, restaure seus arquivos próprios.
 
 Não publique saves, logs pessoais, dumps ou o jogo completo junto com o mod. O conteúdo de instalação continua limitado aos quatro arquivos documentados em `Files/Bin`, com o backup em `Files/_Backup Original`, a documentação organizada e os créditos preservados. Repositório oficial no GitHub: https://github.com/Emertels/Silent-Hill-5-Camera-Fix.
 

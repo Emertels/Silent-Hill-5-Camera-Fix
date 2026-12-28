@@ -81,22 +81,44 @@ Files/
 ### Step 1: Download Release Package & Preventive Backup
 Download the official package from the [Releases](https://github.com/Emertels/Silent-Hill-5-Camera-Fix/releases) section of this repository and close the game. Optionally back up your game's `Bin` directory and the configuration files `Engine/binds_pc_mjs.cfg` and `Engine/bindcfgs_pc.cfg`.
 
-### Step 2: Copy Package Files
+### Step 2: Copy Package Files & Verify Compatibility
+Before overwriting, verify that your game's `Bin/g_SilentHill.sgl` matches the **Unknown Project 3.20** build (original SHA-256: `2A7C30031A3146036115292EED7D6022C603470C257A5659BED8D4423F2DFD61`, or already modified: `A7D2824180435C75EC37041AB7B893E57A2C3942E461C72081A05F7EFF2036CA`). Other builds (such as *Update 2.50*, SHA-256 `42B3B0FE...`) are **not compatible**.
+
 Copy all files from `Files/Bin` into your game installation's `Bin` folder, overwriting `g_SilentHill.sgl` when prompted.
 
-### Step 3: Configure Right Stick Bindings
-Open both `Engine/binds_pc_mjs.cfg` and `Engine/bindcfgs_pc.cfg` in a text editor (such as Notepad or VS Code). Locate the bindings below and ensure they are configured exactly as follows:
+### Step 3: Manually Configure Right Stick Bindings (CFGs)
+Open **both** `Engine/binds_pc_mjs.cfg` and `Engine/bindcfgs_pc.cfg` in a text editor (such as Notepad or VS Code). Locate the lines by **command name** (in *Unknown Project 3.20*, typically lines `184–185` and `223–226`).
 
+**1. Verify controller camera axes (typically lines `184–185` — keep trailing multiplier at `1.0`):**
 ```text
-setbind 1 COMMAND_CAMERA_X CONTROLLER 0 AXIS_RX -1.0 1.0 1.0
-setbind 1 COMMAND_CAMERA_Y CONTROLLER 0 AXIS_RY -1.0 1.0 1.0
-setbind 1 COMMAND_TURNLEFT DEVICE_INVALID 0 0
-setbind 1 COMMAND_TURNRIGHT DEVICE_INVALID 0 0
+setbind 1 COMMAND_CAMERA_X       CONTROLLER 0 AXIS_RX         -1.0 1.0 1.0
+setbind 1 COMMAND_CAMERA_Y       CONTROLLER 0 AXIS_RY         -1.0 1.0 1.0
 ```
+
+**2. Change only the two controller turn lines (typically lines `223` and `225`):**
+
+*Before (original):*
+```text
+setbind 1 COMMAND_TURNLEFT       CONTROLLER 0 AXIS_RX         -1.0 0.0 1.0
+addbind 1 COMMAND_TURNLEFT       KEYBOARD   0 KEY_LEFT        -1.0 1.0 1.0
+setbind 1 COMMAND_TURNRIGHT      CONTROLLER 0 AXIS_RX          0.0 1.0 1.0
+addbind 1 COMMAND_TURNRIGHT      KEYBOARD   0 KEY_RIGHT       -1.0 1.0 1.0
+```
+
+*After (with the mod):*
+```text
+setbind 1 COMMAND_TURNLEFT       DEVICE_INVALID 0 0
+addbind 1 COMMAND_TURNLEFT       KEYBOARD   0 KEY_LEFT        -1.0 1.0 1.0
+setbind 1 COMMAND_TURNRIGHT      DEVICE_INVALID 0 0
+addbind 1 COMMAND_TURNRIGHT      KEYBOARD   0 KEY_RIGHT       -1.0 1.0 1.0
+```
+
+> [!WARNING]
+> **What NOT to edit:** only modify lines beginning with `setbind 1`. Do **not** touch `setbind 0` (mouse/keyboard, typically lines `51–52` and `#setbind 0` at lines `116–117`) and **preserve** the keyboard `addbind 1` entries (`KEY_LEFT` and `KEY_RIGHT`).
 
 > [!TIP]
 > **Why disable stick TURNLEFT and TURNRIGHT?**
-> Because the mod coordinates character turning seamlessly with camera rotation, leaving `COMMAND_TURNLEFT` and `COMMAND_TURNRIGHT` mapped to the right stick would stack two simultaneous turning commands. Setting them to `DEVICE_INVALID` ensures smooth and uniform rotation. Preserve all keyboard `addbind` entries and other commands.
+> Because the mod coordinates character turning seamlessly with camera rotation, leaving `COMMAND_TURNLEFT` and `COMMAND_TURNRIGHT` mapped to the right stick would stack two simultaneous turning commands. Setting them to `DEVICE_INVALID 0 0` ensures smooth and uniform rotation. Update both CFGs because *Unknown Project* may load either file depending on the mode.
 
 ### Step 4: Play and Enjoy
 Launch the game and enjoy smooth, responsive controls!
@@ -204,7 +226,13 @@ The repository preserves the original game file prior to any modifications:
    - `camera_axis_fix.ini`
    - `camera_input_base.dll`
    - `xinput1_3.dll`
-4. Your original bindings and default game behavior will be 100% restored.
+   - `camera_axis_fix.log` *(optional — created after launching the game)*
+4. **Manually revert the bindings in both CFGs** (`Engine/binds_pc_mjs.cfg` and `Engine/bindcfgs_pc.cfg`) — or restore your personal backup of both files. If editing manually, revert **only** the two `setbind 1` controller turn lines (typically lines `223` and `225`), keeping the keyboard `addbind 1` lines intact:
+   ```text
+   setbind 1 COMMAND_TURNLEFT       CONTROLLER 0 AXIS_RX         -1.0 0.0 1.0
+   setbind 1 COMMAND_TURNRIGHT      CONTROLLER 0 AXIS_RX          0.0 1.0 1.0
+   ```
+   > **Note:** restoring `g_SilentHill.sgl` and deleting the DLLs/INI does **not** revert the `.cfg` files automatically — skipping step 4 leaves controller `TURNLEFT`/`TURNRIGHT` set to `DEVICE_INVALID 0 0`.
 
 ---
 

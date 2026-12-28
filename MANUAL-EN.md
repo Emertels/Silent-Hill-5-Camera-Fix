@@ -193,24 +193,42 @@ The documented range (0.25..3.0) applies strictly to the **four main speed setti
 
 ## 11. CFG File Bindings & Installation
 
-The files `Engine/binds_pc_mjs.cfg` and `Engine/bindcfgs_pc.cfg` remain required to bind gamepad inputs. In this setup, both are configured with:
+The files `Engine/binds_pc_mjs.cfg` and `Engine/bindcfgs_pc.cfg` remain required to bind gamepad inputs. The mod does not edit these files automatically, so both must be updated manually (or by an installer script).
 
+**Controller camera axes (typically lines `184–185` — keep trailing multiplier at `1.0`):**
 ```text
-setbind 1 COMMAND_CAMERA_X CONTROLLER 0 AXIS_RX -1.0 1.0 1.0
-setbind 1 COMMAND_CAMERA_Y CONTROLLER 0 AXIS_RY -1.0 1.0 1.0
-setbind 1 COMMAND_TURNLEFT DEVICE_INVALID 0 0
-setbind 1 COMMAND_TURNRIGHT DEVICE_INVALID 0 0
+setbind 1 COMMAND_CAMERA_X       CONTROLLER 0 AXIS_RX         -1.0 1.0 1.0
+setbind 1 COMMAND_CAMERA_Y       CONTROLLER 0 AXIS_RY         -1.0 1.0 1.0
 ```
 
-Preserve keyboard `addbind` entries and other commands. Because the mod turns the character body together with the camera, right-stick `TURNLEFT` and `TURNRIGHT` must be set to `DEVICE_INVALID` to avoid duplicate turns.
+**Controller turn bindings (typically lines `223–226` — the only difference between original and modded CFGs):**
+
+*Before (original):*
+```text
+setbind 1 COMMAND_TURNLEFT       CONTROLLER 0 AXIS_RX         -1.0 0.0 1.0
+addbind 1 COMMAND_TURNLEFT       KEYBOARD   0 KEY_LEFT        -1.0 1.0 1.0
+setbind 1 COMMAND_TURNRIGHT      CONTROLLER 0 AXIS_RX          0.0 1.0 1.0
+addbind 1 COMMAND_TURNRIGHT      KEYBOARD   0 KEY_RIGHT       -1.0 1.0 1.0
+```
+
+*After (with the mod):*
+```text
+setbind 1 COMMAND_TURNLEFT       DEVICE_INVALID 0 0
+addbind 1 COMMAND_TURNLEFT       KEYBOARD   0 KEY_LEFT        -1.0 1.0 1.0
+setbind 1 COMMAND_TURNRIGHT      DEVICE_INVALID 0 0
+addbind 1 COMMAND_TURNRIGHT      KEYBOARD   0 KEY_RIGHT       -1.0 1.0 1.0
+```
+
+**Important:** always locate bindings by **command name** starting with `setbind 1` (line numbers may vary across builds). Do **not** modify `setbind 0` lines (mouse/keyboard at lines `51–52` and `#setbind 0` at lines `116–117`) and **preserve** keyboard `addbind 1` entries (`KEY_LEFT` and `KEY_RIGHT`). Because the mod turns the character body together with the camera, right-stick `TURNLEFT` and `TURNRIGHT` must be set to `DEVICE_INVALID 0 0` to avoid duplicate turns. Both CFGs must stay consistent because *Unknown Project* may load either depending on the mode.
 
 Installation steps:
 1. Close the game and back up your `Bin` files and both CFGs.
-2. Copy all **four files** from `Files/Bin` into the game's `Bin` folder.
-3. Verify the bindings above in both CFGs.
-4. Launch the game and play.
+2. Verify the SHA-256 of `Bin/g_SilentHill.sgl` — it must match *Unknown Project 3.20* original (`2A7C30031A3146036115292EED7D6022C603470C257A5659BED8D4423F2DFD61`) or already modified (`A7D2824180435C75EC37041AB7B893E57A2C3942E461C72081A05F7EFF2036CA`). Do not apply to incompatible builds (such as *Update 2.50*).
+3. Copy all **four files** from `Files/Bin` into the game's `Bin` folder.
+4. Apply the `setbind 1` edits above in both CFGs.
+5. Launch the game and verify `Bin/camera_axis_fix.log`.
 
-Package files: `g_SilentHill.sgl`, `xinput1_3.dll`, `camera_input_base.dll`, and `camera_axis_fix.ini`.
+Package files: `g_SilentHill.sgl`, `xinput1_3.dll`, `camera_input_base.dll`, and `camera_axis_fix.ini`. The CFGs are separate configuration edits and are not included in `Files/Bin`.
 
 ---
 
@@ -231,13 +249,20 @@ The pre-menu crash from earlier versions was traced to memory writes inside writ
 
 To uninstall the mod and revert to the baseline state:
 
-1. Close the game.
-2. Copy `Files/_Backup Original/Bin/g_SilentHill.sgl` into your game's `Bin` directory, overwriting the modified file.
+1. Close the game completely.
+2. Copy `Files/_Backup Original/Bin/g_SilentHill.sgl` into your game's `Bin` directory, overwriting the modified file (original SHA-256: `2A7C30031A3146036115292EED7D6022C603470C257A5659BED8D4423F2DFD61`).
 3. Remove the mod's auxiliary files from `Bin`:
    - `camera_axis_fix.ini`
    - `camera_input_base.dll`
    - `xinput1_3.dll`
-4. Restore your personal CFG backups if you modified bindings.
+   - `camera_axis_fix.log` *(optional — created after launching the game)*
+4. In **both** CFGs (`Engine/binds_pc_mjs.cfg` and `Engine/bindcfgs_pc.cfg`), restore your backup or revert **only** the two `setbind 1` controller turn lines (typically lines `223` and `225`), keeping keyboard `addbind 1` intact:
+   ```text
+   setbind 1 COMMAND_TURNLEFT       CONTROLLER 0 AXIS_RX         -1.0 0.0 1.0
+   setbind 1 COMMAND_TURNRIGHT      CONTROLLER 0 AXIS_RX          0.0 1.0 1.0
+   ```
+
+Note that restoring `g_SilentHill.sgl` alone does **not** revert the `.cfg` files automatically.
 
 Official GitHub repository: https://github.com/Emertels/Silent-Hill-5-Camera-Fix
 

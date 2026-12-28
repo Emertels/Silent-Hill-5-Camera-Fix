@@ -81,22 +81,44 @@ Files/
 ### Passo 1: Obter o Pacote e Backup Preventivo
 Baixe o pacote oficial na seção de [Releases](https://github.com/Emertels/Silent-Hill-5-Camera-Fix/releases) deste repositório e feche o jogo. Caso deseje, faça backup da sua pasta `Bin` e dos arquivos de configuração `Engine/binds_pc_mjs.cfg` e `Engine/bindcfgs_pc.cfg`.
 
-### Passo 2: Copiar os Arquivos
+### Passo 2: Copiar os Arquivos e Validar Compatibilidade
+Antes de substituir, confirme que o `Bin/g_SilentHill.sgl` da sua instalação pertence ao build **Unknown Project 3.20** (SHA-256 original: `2A7C30031A3146036115292EED7D6022C603470C257A5659BED8D4423F2DFD61`, ou já modificado: `A7D2824180435C75EC37041AB7B893E57A2C3942E461C72081A05F7EFF2036CA`). Outros builds (como o *Update 2.50*, SHA-256 `42B3B0FE...`) **não são compatíveis**.
+
 Copie todo o conteúdo de `Files/Bin` para a pasta `Bin` da instalação do seu jogo, substituindo o arquivo `g_SilentHill.sgl` quando solicitado.
 
-### Passo 3: Configurar os Binds do Analógico
-Abra os arquivos `Engine/binds_pc_mjs.cfg` e `Engine/bindcfgs_pc.cfg` em um editor de texto (como Bloco de Notas ou VS Code). Localize os comandos abaixo e garanta que estejam exatamente assim:
+### Passo 3: Configurar Manualmente os Binds do Analógico (CFGs)
+Abra **ambos** os arquivos `Engine/binds_pc_mjs.cfg` e `Engine/bindcfgs_pc.cfg` em um editor de texto (como Bloco de Notas ou VS Code). Localize as linhas pelo **nome do comando** (no *Unknown Project 3.20*, geralmente ficam nas linhas `184–185` e `223–226`).
 
+**1. Confirme os eixos da câmera do controle (normalmente linhas `184–185` — manter multiplicador final `1.0`):**
 ```text
-setbind 1 COMMAND_CAMERA_X CONTROLLER 0 AXIS_RX -1.0 1.0 1.0
-setbind 1 COMMAND_CAMERA_Y CONTROLLER 0 AXIS_RY -1.0 1.0 1.0
-setbind 1 COMMAND_TURNLEFT DEVICE_INVALID 0 0
-setbind 1 COMMAND_TURNRIGHT DEVICE_INVALID 0 0
+setbind 1 COMMAND_CAMERA_X       CONTROLLER 0 AXIS_RX         -1.0 1.0 1.0
+setbind 1 COMMAND_CAMERA_Y       CONTROLLER 0 AXIS_RY         -1.0 1.0 1.0
 ```
+
+**2. Altere apenas as duas linhas de giro do controle (normalmente linhas `223` e `225`):**
+
+*Antes (original):*
+```text
+setbind 1 COMMAND_TURNLEFT       CONTROLLER 0 AXIS_RX         -1.0 0.0 1.0
+addbind 1 COMMAND_TURNLEFT       KEYBOARD   0 KEY_LEFT        -1.0 1.0 1.0
+setbind 1 COMMAND_TURNRIGHT      CONTROLLER 0 AXIS_RX          0.0 1.0 1.0
+addbind 1 COMMAND_TURNRIGHT      KEYBOARD   0 KEY_RIGHT       -1.0 1.0 1.0
+```
+
+*Depois (com o mod):*
+```text
+setbind 1 COMMAND_TURNLEFT       DEVICE_INVALID 0 0
+addbind 1 COMMAND_TURNLEFT       KEYBOARD   0 KEY_LEFT        -1.0 1.0 1.0
+setbind 1 COMMAND_TURNRIGHT      DEVICE_INVALID 0 0
+addbind 1 COMMAND_TURNRIGHT      KEYBOARD   0 KEY_RIGHT       -1.0 1.0 1.0
+```
+
+> [!WARNING]
+> **O que NÃO alterar:** edite somente as linhas que começam com `setbind 1`. **Não** modifique `setbind 0` (mouse/teclado, geralmente linhas `51–52` e `#setbind 0` nas linhas `116–117`) e **preserve** os `addbind 1` do teclado (`KEY_LEFT` e `KEY_RIGHT`).
 
 > [!TIP]
 > **Por que desativar TURNLEFT e TURNRIGHT do analógico?**
-> Como o mod gira o corpo de Alex perfeitamente junto com a câmera, manter `COMMAND_TURNLEFT` e `COMMAND_TURNRIGHT` atribuídos ao analógico direito somaria dois giros simultâneos. Mantê-los como `DEVICE_INVALID` garante rotação suave e uniforme. Preserve os demais comandos e os `addbind` do teclado.
+> Como o mod gira o corpo de Alex perfeitamente junto com a câmera, manter `COMMAND_TURNLEFT` e `COMMAND_TURNRIGHT` atribuídos ao analógico direito somaria dois giros simultâneos. Mantê-los como `DEVICE_INVALID 0 0` garante rotação suave e uniforme. Ambos os CFGs devem ser atualizados porque o *Unknown Project* pode carregar qualquer um deles dependendo do modo.
 
 ### Passo 4: Jogar e Ajustar
 Inicie o jogo e aproveite a movimentação fluida!
@@ -204,7 +226,13 @@ O projeto preserva o arquivo original do jogo antes de qualquer modificação, p
    - `camera_axis_fix.ini`
    - `camera_input_base.dll`
    - `xinput1_3.dll`
-4. Seus binds originais e o comportamento padrão do jogo estarão 100% restaurados.
+   - `camera_axis_fix.log` *(opcional — gerado após executar o jogo)*
+4. **Reverta os binds manualmente nos dois CFGs** (`Engine/binds_pc_mjs.cfg` e `Engine/bindcfgs_pc.cfg`) — ou restaure seu backup dos dois arquivos. Caso edite manualmente, altere **somente** as duas linhas `setbind 1` de giro do controle (normalmente linhas `223` e `225`), preservando os `addbind 1` do teclado:
+   ```text
+   setbind 1 COMMAND_TURNLEFT       CONTROLLER 0 AXIS_RX         -1.0 0.0 1.0
+   setbind 1 COMMAND_TURNRIGHT      CONTROLLER 0 AXIS_RX          0.0 1.0 1.0
+   ```
+   > **Atenção:** restaurar apenas o `g_SilentHill.sgl` e remover as DLLs/INI **não** reverte os arquivos `.cfg` automaticamente — sem esse passo 4, o giro do controle (`TURNLEFT`/`TURNRIGHT`) continua em `DEVICE_INVALID 0 0`.
 
 ---
 
