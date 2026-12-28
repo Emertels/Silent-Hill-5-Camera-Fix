@@ -158,6 +158,19 @@ RightStickYGain=1.0
 - `AimHorizontalSpeed`: Horizontal multiplier applied exclusively while aiming firearms (Precision camera).
 - `AimVerticalSpeed`: Vertical multiplier applied exclusively while aiming firearms (Precision camera).
 
+### Legacy Fields (`RightStickX/YExponent` and `RightStickX/YGain`)
+These 4 legacy fields remain parsed by `camera_input_base.dll` (`Source/src/camera_input_base.c`) directly on the raw right-stick axes (`sThumbRX` and `sThumbRY`), **before** the game and mod hooks run. **Keep all four at `1.0`**:
+
+- Outside the standard XInput deadzone (`XINPUT_GAMEPAD_RIGHT_THUMB_DEADZONE`), `curve()` normalizes stick deflection to `t` (`0.0` to `1.0`) and computes:
+  ```c
+  curved = (exponent == 1.0f) ? t : powf(t, exponent);
+  output = deadzone + (int)(curved * gain * (32767 - deadzone) + 0.5f); // clamped at 32767
+  ```
+  *(Inside the deadzone, it returns `0`.)*
+- **`RightStickXExponent` / `RightStickYExponent`** (code range: `0.35` to `1.0`, default `1.0`): power curve `t^exponent`. At `1.0`, response is neutral/linear (`powf` is skipped). Below `1.0`, small/medium deflections ramp up faster.
+- **`RightStickXGain` / `RightStickYGain`** (code range: `0.25` to `4.0`, default `1.0`): raw stick multiplier. Above `1.0`, it stacks gain on top of the 4 main settings and clips at `32767` before full stick travel.
+- **Why keep them in the DLL and INI:** at `1.0` runtime overhead is negligible, it avoids rebuilding and changing the validated `camera_input_base.dll` SHA-256, and `curve()` also enforces the standard XInput right-stick deadzone (guarding against minor drift). If omitted from the INI, the DLL automatically falls back to `1.0`.
+
 ---
 
 ## 📊 Supported Values, Decimals & Scaling

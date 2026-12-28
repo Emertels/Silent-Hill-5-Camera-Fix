@@ -158,6 +158,19 @@ RightStickYGain=1.0
 - `AimHorizontalSpeed`: Multiplicador horizontal exclusivo para a mira com armas (câmera Precision).
 - `AimVerticalSpeed`: Multiplicador vertical exclusivo para a mira com armas (câmera Precision).
 
+### Campos Legados (`RightStickX/YExponent` e `RightStickX/YGain`)
+Os 4 campos legados permanecem lidos pela `camera_input_base.dll` (`Source/src/camera_input_base.c`) diretamente sobre o sinal bruto do analógico direito (`sThumbRX` e `sThumbRY`), **antes** dos cálculos do jogo e dos hooks do mod. Recomenda-se **mantê-los todos em `1.0`**:
+
+- Fora da zona morta padrão do XInput (`XINPUT_GAMEPAD_RIGHT_THUMB_DEADZONE`), a função `curve()` normaliza o eixo para `t` (`0.0` a `1.0`) e aplica:
+  ```c
+  curved = (exponent == 1.0f) ? t : powf(t, exponent);
+  output = deadzone + (int)(curved * gain * (32767 - deadzone) + 0.5f); // travado em 32767
+  ```
+  *(Dentro da zona morta, retorna `0`.)*
+- **`RightStickXExponent` / `RightStickYExponent`** (faixa no código: `0.35` a `1.0`, padrão `1.0`): curva de potência `t^expoente`. Em `1.0`, é neutra/linear (nem chama `powf`). Abaixo de `1.0`, deixa inclinações leves/médias mais sensíveis.
+- **`RightStickXGain` / `RightStickYGain`** (faixa no código: `0.25` a `4.0`, padrão `1.0`): multiplicador bruto do analógico. Acima de `1.0`, empilha velocidade sobre as 4 opções principais e satura no limite `32767` antes do fim do curso.
+- **Por que manter no código e no INI:** em `1.0` o custo é praticamente nulo, evita recompilar e alterar o SHA-256 validado da `camera_input_base.dll`, e a mesma função `curve()` também aplica a zona morta padrão do XInput (protegendo contra *drift* leve). Caso essas chaves sejam removidas do INI, a DLL usa `1.0` automaticamente como *fallback*.
+
 ---
 
 ## 📊 Valores, Decimais e Escalas Suportadas

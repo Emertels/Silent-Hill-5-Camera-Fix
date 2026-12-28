@@ -172,9 +172,11 @@ RightStickYGain=1.0
 
 
 
-**RightStickXExponent/RightStickYExponent=1.0:** deixam sem alteração adicional de expoente a entrada encaminhada pela DLL anterior. Mudá-los pode alterar a resposta do controle antes dos cálculos do mod.
+**RightStickXExponent/RightStickYExponent=1.0** (faixa no código `Source/src/camera_input_base.c`: `0.35` a `1.0`, padrão `1.0`): aplicam curva de potência `t^expoente` no sinal bruto (`sThumbRX`/`sThumbRY`) fora de `XINPUT_GAMEPAD_RIGHT_THUMB_DEADZONE`. Em `1.0`, a curva é neutra/linear (sem chamar `powf`). Abaixo de `1.0`, movimentos leves/médios sobem mais rápido antes dos cálculos do mod.
 
-**RightStickXGain/RightStickYGain=1.0:** evitam ganho adicional no estado de entrada do analógico. Esses campos são limitados pelo formato do eixo XInput e não substituem os quatro ajustes atuais. Não usá-los junto com o INI para tentar duplicar o mesmo ganho.
+**RightStickXGain/RightStickYGain=1.0** (faixa no código: `0.25` a `4.0`, padrão `1.0`): multiplicam a força bruta do analógico antes do jogo. Acima de `1.0`, empilham ganho sobre as quatro opções principais e saturam cedo no limite do XInput (`32767`).
+
+**Por que são mantidos na DLL:** a mesma função `curve()` também aplica a zona morta padrão do XInput (`XINPUT_GAMEPAD_RIGHT_THUMB_DEADZONE`, evitando *drift* leve), tem custo quase nulo em `1.0`, preserva o SHA-256 validado da `camera_input_base.dll` e usa `1.0` como *fallback* automático caso as chaves não estejam no INI.
 
 
 

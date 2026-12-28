@@ -184,8 +184,9 @@ RightStickXGain=1.0
 RightStickYGain=1.0
 ```
 
-- **RightStickXExponent / RightStickYExponent = 1.0:** Maintains neutral input curvature before mod calculations.
-- **RightStickXGain / RightStickYGain = 1.0:** Prevents duplicate input gain stacking.
+- **RightStickXExponent / RightStickYExponent = 1.0** (code range in `Source/src/camera_input_base.c`: `0.35` to `1.0`, default `1.0`): applies a `t^exponent` power curve to raw `sThumbRX`/`sThumbRY` outside `XINPUT_GAMEPAD_RIGHT_THUMB_DEADZONE`. At `1.0`, response is neutral/linear (`powf` is skipped). Below `1.0`, low/mid deflections ramp up faster before mod calculations.
+- **RightStickXGain / RightStickYGain = 1.0** (code range: `0.25` to `4.0`, default `1.0`): multiplies raw stick amplitude before the game sees it. Above `1.0`, it stacks on top of the four main settings and clips early at the XInput ceiling (`32767`).
+- **Why keep them in the DLL:** the same `curve()` function enforces the standard XInput right-stick deadzone (`XINPUT_GAMEPAD_RIGHT_THUMB_DEADZONE`, guarding against minor drift), adds negligible cost at `1.0`, preserves the validated `camera_input_base.dll` SHA-256, and falls back to `1.0` automatically if omitted from the INI.
 
 The documented range (0.25..3.0) applies strictly to the **four main speed settings**, not legacy fields.
 
